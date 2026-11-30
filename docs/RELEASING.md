@@ -2,6 +2,8 @@
 
 ## Build artifacts
 
+For website distribution with a Windows certificate-store signing identity, install the publicly trusted publisher certificate and its provider on the Windows build machine. Set `GENIE_SIGNING_THUMBPRINT` to its thumbprint, choose a new release version, and run `npm run package:signed`. The command checks the certificate, builds both editions, and verifies the publisher and timestamp on the installed app binary and both downloadable executables before updating checksums. Upload these exact verified files to the download host, update both website download URLs and its beta signing notice to match the release, and redeploy. A new signed download can still trigger a reputation warning. [Microsoft SmartScreen guidance](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)
+
 1. Install locked dependencies (`npm ci`), stage resources, run the checks, and build on Windows x64.
 2. Inspect the unpacked app with no development environment variables. Test a conversion with spaces/Unicode paths, tray lifecycle, selection helper, notifications, and theme changes.
 3. Build the installer and portable executable. Generate SHA-256 checksums with `Get-FileHash` and include version, Windows version/architecture requirements, size, and known limitations in the release notes.

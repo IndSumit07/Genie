@@ -6,6 +6,7 @@
   "author": "Genie",
   "license": "MIT",
   "scripts": {
+    "package:signed": "pwsh -NoProfile -File scripts/package-signed.ps1",
     "site:dev": "npm --prefix website run dev",
     "site:build": "npm --prefix website run build",
     "site:test": "npm --prefix website test",

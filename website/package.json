@@ -1,0 +1,14 @@
+{
+  "name": "genie-launch-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "test": "playwright test"
+  },
+  "dependencies": { "react": "^19.3.1", "react-dom": "^19.3.1", "motion": "^14.14.0", "lucide-react": "^1.84.0" },
+  "devDependencies": { "@types/node": "^24.19.4", "@types/react": "^19.3.3", "@types/react-dom": "^19.3.0", "@vitejs/plugin-react": "^5.2.0", "vite": "^7.3.8", "typescript": "^7.0.2", "@playwright/test": "^1.65.1" }
+}

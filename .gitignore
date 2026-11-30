@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+release/
+test-results/
+playwright-report/
+.test-data/
+resources/bin/*
+!resources/bin/.gitkeep
+resources/sample.mp4
+resources/icons/*.ico
+resources/icons/*.png
+*.log

@@ -40,6 +40,29 @@ test('real image conversion preserves Unicode originals and handles collisions',
   const first = (await page.evaluate(() => window.api.state())).jobs[0]; expect((await sharp(first.output!).metadata()).format).toBe('webp')
   const second = await convert({ fileIds: files.map(f => f.id), action: 'convert', format: 'webp', options: {} }); expect(second.output).not.toBe(first.output); expect(await readFile(input)).toEqual(original)
 })
+test('multi-image PDF choice writes one ordered document or individual PDFs', async () => {
+  const sizes = [{ width: 64, height: 112 }, { width: 90, height: 60 }]
+  const paths = [path.join(directory, 'Z portrait.png'), path.join(directory, 'A landscape.jpg')]
+  for (const [i, file] of paths.entries()) {
+    await sharp({ create: { ...sizes[i], channels: 3, background: '#817d75' } }).toFile(file)
+  }
+  for (const combined of [true, false]) {
+    await page.getByRole('button', { name: 'Convert', exact: true }).click()
+    const files = await pick(paths)
+    const matches = (jobs: Job[]) => jobs.filter(job => job.inputs.some(input => files.some(f => f.id === input.id)))
+    const previous = new Set(matches((await page.evaluate(() => window.api.state())).jobs).map(j => j.id))
+    await page.getByRole('button', { name: 'PDF', exact: true }).click()
+    await page.getByRole('button', { name: combined ? 'One combined PDF' : 'Separate PDFs' }).click()
+    await page.getByRole('button', { name: combined ? 'Create one PDF · 2 pages' : 'Create 2 separate PDFs' }).click()
+    const completed = async () => matches((await page.evaluate(() => window.api.state())).jobs)
+      .filter(job => !previous.has(job.id) && job.status === 'completed')
+    await expect.poll(async () => (await completed()).length).toBe(combined ? 1 : 2)
+    for (const job of await completed()) {
+      const pdf = await PDFDocument.load(await readFile(job.output!))
+      expect(pdf.getPages().map(p => p.getSize())).toEqual(combined ? sizes : [sizes[paths.indexOf(job.inputs[0].path)]])
+    }
+  }
+})
 test('sample, audio extraction, trim preview, exact trim and target-size compression', async () => {
   const files = await page.evaluate(() => window.api.sample()), file = files[0]
   await convert({ fileIds: [file.id], action: 'convert', format: 'mp3', options: {} })

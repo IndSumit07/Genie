@@ -1,6 +1,30 @@
 import { readFileSync } from 'node:fs'
 const manifest = JSON.parse(readFileSync(new URL('../src/release-info.json', import.meta.url), 'utf8')) as { version: string; artifacts: { file: string; sha256: string }[] }
 import { test, expect } from '@playwright/test'
+import { PDFDocument } from 'pdf-lib'
+
+test('selected sample images become ordered pages of a downloadable PDF', async ({ page }) => {
+  await page.goto('/#experience')
+  const demo = page.getByRole('region', { name: 'Images to one PDF' })
+  await demo.getByRole('button', { name: 'Cover', exact: true }).click()
+  await demo.getByRole('button', { name: 'Ivory studio', exact: true }).click()
+  await demo.getByRole('button', { name: 'Cover', exact: true }).click()
+  const dimensions = await demo.locator('img').evaluateAll(images => Promise.all(images.map(async node => {
+    const img = node as HTMLImageElement
+    await img.decode()
+    return { width: img.naturalWidth, height: img.naturalHeight }
+  })))
+  await demo.getByRole('button', { name: 'Create PDF' }).click()
+  await expect(demo.getByRole('status')).toHaveText('1 PDF · 3 pages')
+  const downloading = page.waitForEvent('download')
+  await demo.getByRole('link', { name: 'Save PDF' }).click()
+  const download = await downloading
+  expect(download.suggestedFilename()).toBe('Genie samples.pdf')
+  const pdf = await PDFDocument.load(readFileSync((await download.path())!))
+  expect(pdf.getPages().map(p => p.getSize())).toEqual([dimensions[1], dimensions[2], dimensions[0]])
+  await demo.getByRole('button', { name: 'Choose images again' }).click()
+  await expect(demo.getByRole('button', { name: 'Create PDF' })).toBeEnabled()
+})
 
 test('desktop presentation, local typography, themes, and no overflow', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })

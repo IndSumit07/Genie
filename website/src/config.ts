@@ -13,12 +13,17 @@ function publicUrl(value: string | undefined): string | undefined {
 function edition(name: 'Setup' | 'Portable', configuredUrl: string | undefined) {
   const item = manifest.artifacts.find(artifact => artifact.file.endsWith(`-${name}.exe`))
   if (!item) throw new Error(`Missing ${name} in the desktop release manifest`)
+  const githubReleases = 'https://github.com/IndSumit07/Genie/releases/download/'
+  const configured = publicUrl(configuredUrl)
+  const url = configured?.startsWith(githubReleases)
+    ? `${githubReleases}v${manifest.version}/${item.file}`
+    : configured
   return {
     name,
     file: item.file,
     size: `${(item.bytes / 1_000_000).toFixed(1)} MB`,
     hash: item.sha256,
-    url: publicUrl(configuredUrl) ?? (import.meta.env.DEV ? `/downloads/${item.file}` : undefined)
+    url: url ?? (import.meta.env.DEV ? `/downloads/${item.file}` : undefined)
   }
 }
 

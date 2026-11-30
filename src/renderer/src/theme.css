@@ -151,3 +151,10 @@ dialog.modal::backdrop { background: #13131099; }
 .format-chip:active, .preset-card:active { translate: 0 1px; }
 .conversion-panel.dragging .floating-file { translate: 0 -4px; }
 .floating-file { transition: translate .18s ease; }
+
+.pdf-choice { margin: 12px 0; padding: 9px 12px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.pdf-choice legend { padding: 0 5px; font-weight: 600; font-size: 12px; color: var(--text); }
+.pdf-summary { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.pdf-preview { position: relative; flex: 0 0 54px; height: 24px; }
+.pdf-preview span { position: absolute; top: 3px; display: grid; place-items: center; width: 20px; height: 24px; overflow: hidden; padding: 2px; background: var(--surface); border: 1px solid var(--accent-line); border-radius: 3px; }
+.pdf-preview img { width: 100%; height: 100%; object-fit: cover; }

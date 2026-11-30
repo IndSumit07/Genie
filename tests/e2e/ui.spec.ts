@@ -145,6 +145,20 @@ test('both themes cover studio and popup with legible neutral surfaces and reduc
   expect(errors).toEqual([])
 })
 
+test('Explorer multi-selection offers both PDF layouts in the shortcut popup', async () => {
+  const second = path.join(path.dirname(input), 'Afternoon.png')
+  await sharp({ create: { width: 80, height: 120, channels: 3, background: '#cbbfb1' } }).png().toFile(second)
+  await app.evaluate(({ app }, files) => {
+    app.emit('second-instance', {}, ['Genie.exe', '--convert', ...files], process.cwd(), {})
+  }, [input, second])
+  await expect(popup.getByText('Afternoon.png', { exact: true })).toBeVisible()
+  await popup.getByRole('button', { name: 'PDF', exact: true }).click()
+  await popup.getByRole('button', { name: 'Separate PDFs' }).click()
+  await expect(popup.getByRole('button', { name: 'Create 2 separate PDFs' })).toBeEnabled()
+  await popup.getByRole('button', { name: 'One combined PDF' }).click()
+  await popup.getByRole('button', { name: 'Create one PDF · 2 pages' }).click()
+  await expect(popup.getByText('A little magic, done.', { exact: true })).toBeVisible()
+})
 test('keyboard focus pauses completion dismissal and Enter cannot submit again', async () => {
   await reopen()
   await popup.clock.install()

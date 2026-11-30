@@ -59,3 +59,17 @@ main{overflow:clip}
 @media(prefers-reduced-motion:no-preference){:root:not([data-motion=reduced]) .export-result{animation:sample-ready .24s ease-out}}
 @keyframes sample-ready { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
 .demo-drop-feedback { position:absolute; inset:9px; z-index:3; border:2px dashed var(--faint); border-radius:8px; background:color-mix(in srgb,var(--bg) 88%,transparent); pointer-events:none; display:flex; align-items:center; justify-content:center; gap:10px; }
+
+.pdf-demo { display:grid; grid-template-columns:minmax(180px, 1fr) minmax(215px, 1.3fr) auto; gap:clamp(1rem, 3vw, 3rem); align-items:center; margin-top:1rem; padding:clamp(1rem, 3vw, 2.5rem); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.pdf-demo h3 { font-size:clamp(1.25rem, 2vw, 1.65rem); }
+.pdf-demo p { margin-top:.5rem; color:var(--muted); font-size:.9rem; }
+.pdf-demo-tray { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.pdf-demo-image { position:relative; min-width:0; padding:4px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--muted); }
+.pdf-demo-image[aria-pressed=true] { border-color:var(--ink); color:var(--ink); }
+.pdf-demo-image img { display:block; width:100%; aspect-ratio:1.4; object-fit:cover; border-radius:3px; }
+.pdf-demo-image span { display:block; font-size:.72rem; padding:.3rem .1rem .1rem; }
+.pdf-demo-image b { position:absolute; top:-5px; right:-3px; width:19px; height:19px; border-radius:50%; display:grid; place-items:center; background:var(--ink); color:var(--bg); font-size:.65rem; }
+.pdf-demo-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:195px; }
+.pdf-demo-actions [role=status] { width:100%; display:flex; align-items:center; gap:5px; font-size:.8rem; color:var(--muted); }
+.pdf-demo-actions button:disabled { opacity:.55; }
+@media(max-width:800px) { .pdf-demo { grid-template-columns:1fr; } .pdf-demo-tray { max-width:410px; } .pdf-demo-actions { max-width:none; } .pdf-demo-actions [role=status] { width:auto; margin-right:auto; } }

@@ -59,7 +59,7 @@ export async function execute(request: JobRequest, files: InputFile[], output: s
     if (!settings.tools.rembg) throw new Error('Add the rembg local engine and pre-cache its model before working offline.')
     await run(settings.tools.rembg, ['i', first.path, output], options); return
   }
-  if (first.kind === 'image' || action === 'images-pdf') { await imageJob(request, files, output); return }
+  if (first.kind === 'image' || action === 'images-pdf') { await imageJob(request, files, output, options); return }
   if (first.kind === 'pdf' || first.kind === 'document') { await documentJob(request, files, output, settings, signal); return }
   if (action === 'merge') {
     const args = files.flatMap(f => ['-i', f.path])

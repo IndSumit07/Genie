@@ -2,15 +2,20 @@ import sharp, { type FormatEnum } from 'sharp'
 import { readFile, writeFile } from 'node:fs/promises'
 import { PDFDocument } from 'pdf-lib'
 import type { InputFile, JobRequest } from '../../shared/types'
-export async function imageJob(request: JobRequest, files: InputFile[], output: string): Promise<void> {
+import type { RunOptions } from './process'
+export async function imageJob(request: JobRequest, files: InputFile[], output: string, { signal, onProgress }: RunOptions): Promise<void> {
   const o = request.options
   if (request.action === 'images-pdf' || request.format === 'pdf') {
     const pdf = await PDFDocument.create()
-    for (const file of files) {
+    for (const [index, file] of files.entries()) {
+      signal?.throwIfAborted()
       const data = await sharp(file.path).rotate().png().toBuffer(), image = await pdf.embedPng(data)
       const scale = Math.min(1, 1440 / Math.max(image.width, image.height)), width = image.width * scale, height = image.height * scale
       const page = pdf.addPage([width, height]); page.drawImage(image, { x: 0, y: 0, width, height })
+      await image.embed()
+      onProgress?.(90 * (index + 1) / files.length)
     }
+    signal?.throwIfAborted()
     await writeFile(output, await pdf.save()); return
   }
   let image = sharp(files[0].path, { animated: request.format === 'webp' }).rotate()

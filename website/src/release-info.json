@@ -1,18 +1,18 @@
 {
   "product": "Genie",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "platform": "Windows x64",
-  "createdAt": "2026-11-30T09:15:41.635Z",
+  "createdAt": "2026-11-30T14:19:17.813Z",
   "artifacts": [
     {
-      "file": "Genie-0.1.2-x64-Portable.exe",
-      "bytes": 174418510,
-      "sha256": "efe1dee6278f5ab413ac42455a6b1666856ecc943cc6b8e980a1c20a4e0c7842"
+      "file": "Genie-0.1.3-x64-Portable.exe",
+      "bytes": 174408370,
+      "sha256": "144f55f002284325345e741378a9281225f5e9386f9017471641a4371299e2eb"
     },
     {
-      "file": "Genie-0.1.2-x64-Setup.exe",
-      "bytes": 194281794,
-      "sha256": "24c5f93eba49c7b0e221549834cc6c57eab47b23b6739ecb4b2b22173684c8ec"
+      "file": "Genie-0.1.3-x64-Setup.exe",
+      "bytes": 194281781,
+      "sha256": "170d9826bcf5301ba76b564e01fe0f9f54de8e3f3d35853a6ca8a34366f81f34"
     }
   ]
 }

@@ -159,6 +159,35 @@ test('Explorer multi-selection offers both PDF layouts in the shortcut popup', a
   await popup.getByRole('button', { name: 'Create one PDF · 2 pages' }).click()
   await expect(popup.getByText('A little magic, done.', { exact: true })).toBeVisible()
 })
+test('shortcut shows selection feedback before focusing the ready picker', async () => {
+  await reopen()
+  await popup.getByRole('button', { name: 'Hide to tray' }).click()
+  await expect.poll(async () => (await nativeState()).visible).toBe(false)
+  const settings = (await studio.evaluate(() => window.api.state())).settings
+  // Invoke the registered handler even when another installed Genie owns the OS shortcut.
+  await app.evaluate(({ globalShortcut }, hotkey) => {
+    const original = globalShortcut.register.bind(globalShortcut)
+    globalShortcut.register = (key, callback) => {
+      if (key !== hotkey) return original(key, callback)
+      Object.assign(globalThis, { triggerGenieShortcut: callback })
+      globalShortcut.register = original
+      return true
+    }
+  }, settings.hotkey)
+  await studio.evaluate(settings => window.api.saveSettings({ ...settings, clipboardFallback: false }), settings)
+  const transitions = popup.evaluate(() => new Promise<boolean[]>(resolve => {
+    const states: boolean[] = []
+    const off = window.api.onNavigate(next => {
+      states.push(Boolean(next.readingSelection))
+      if (!next.readingSelection) { off(); resolve(states) }
+    })
+  }))
+  await app.evaluate(() => (globalThis as typeof globalThis & { triggerGenieShortcut(): void }).triggerGenieShortcut())
+  expect(await transitions).toEqual([true, false])
+  await expect.poll(async () => (await nativeState()).focused).toBe(true)
+  await expect(popup.getByRole('status').filter({ hasText: 'Reading selected files' })).toHaveCount(0)
+  await studio.evaluate(settings => window.api.saveSettings(settings), settings)
+})
 test('keyboard focus pauses completion dismissal and Enter cannot submit again', async () => {
   await reopen()
   await popup.clock.install()

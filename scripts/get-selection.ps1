@@ -1,4 +1,4 @@
-param([switch]$ClipboardFallback)
+param([switch]$ClipboardFallback, [switch]$WaitForShortcut)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 Add-Type @"
@@ -9,6 +9,11 @@ public class GenieForeground {
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
 }
 "@
+if ($WaitForShortcut) {
+  $request = [Console]::ReadLine()
+  if ($null -eq $request) { exit }
+  $ClipboardFallback = $request -eq 'clipboard'
+}
 $foreground = [GenieForeground]::GetForegroundWindow().ToInt64()
 $shell = New-Object -ComObject Shell.Application
 $paths = @()
@@ -22,6 +27,7 @@ if ($paths.Count -eq 0 -and $ClipboardFallback) {
     $deadline = [DateTime]::UtcNow.AddMilliseconds(1500)
     while (([GenieForeground]::GetAsyncKeyState(17) -lt 0 -or [GenieForeground]::GetAsyncKeyState(18) -lt 0 -or [GenieForeground]::GetAsyncKeyState(16) -lt 0) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 30 }
     if ([DateTime]::UtcNow -ge $deadline) { throw 'Release the shortcut keys and try again.' }
+    if ([GenieForeground]::GetForegroundWindow().ToInt64() -ne $foreground) { throw 'Foreground window changed.' }
     [Windows.Forms.Clipboard]::Clear()
     [Windows.Forms.SendKeys]::SendWait('^c')
     Start-Sleep -Milliseconds 180

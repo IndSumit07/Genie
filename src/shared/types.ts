@@ -28,7 +28,7 @@ export interface ToolPack { id: string; name: string; description: string; ready
 export interface Plugin { id: string; name: string; description: string; executable: string; args: string[]; formats: string[]; kinds: FileKind[] }
 export interface AppState { files: InputFile[]; jobs: Job[]; settings: Settings; presets: Preset[]; paused: boolean; version: string; hardware: string; shortcutError?: string; updateMessage?: string; plugins: Plugin[] }
 export interface Preview { url: string; thumbnails: string[]; duration: number; fps: number; proxy: boolean }
-export interface WindowPresentation { revision: number; page: Page }
+export interface WindowPresentation { readingSelection?: boolean; revision: number; page: Page }
 export interface GenieAPI {
   state(): Promise<AppState>; pickFiles(): Promise<InputFile[]>; addDroppedFiles(files: File[]): Promise<InputFile[]>;
   removeFile(id: string): Promise<void>; clearFiles(): Promise<void>; startJob(request: JobRequest): Promise<Job[]>;

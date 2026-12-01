@@ -29,6 +29,7 @@ export async function approveFiles(paths: string[], append = false, select = tru
   selectedFiles = [...new Map([...(append ? selectedFiles : []), ...result].map(f => [f.path, f])).values()].slice(0, 500)
   return selectedFiles
 }
+export function setSelectedFiles(files: InputFile[]): void { selectedFiles = [...new Map(files.map(file => [file.path, file])).values()] }
 export function removeFile(id: string): void { selectedFiles = selectedFiles.filter(f => f.id !== id) }
 export function clearFiles(): void { selectedFiles = [] }
 export function resolveFiles(ids: string[]): InputFile[] { return ids.map(id => { const f = approvedFiles.get(id); if (!f) throw new Error('Choose the file again before converting.'); return f }) }

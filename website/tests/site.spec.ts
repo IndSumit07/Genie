@@ -122,3 +122,19 @@ test('hero exports an actual JPEG with the selected quality', async ({ page }) =
   await sample.getByRole('button', { name: 'Try another format' }).click()
   await expect(sample.getByRole('button', { name: 'Convert sample to JPG' })).toBeVisible()
 })
+
+test('find Office conversions and play either film on demand', async ({ page }) => {
+  await page.goto('/#directory')
+  const directory = page.locator('#directory')
+  await directory.getByRole('searchbox').fill('xlsx')
+  await expect(directory.getByRole('status')).toHaveText('1 of 10 groups')
+  await directory.getByText('Spreadsheets', { exact: true }).click()
+  await expect(directory.getByText(/first worksheet/)).toBeVisible()
+  for (const [label, duration] of [['Launch film', 43], ['Tool walkthrough', 99]] as const) {
+    await page.getByRole('button', { name: label, exact: true }).click()
+    const video = page.locator('.genie-film')
+    await video.evaluate(async element => { const film = element as HTMLVideoElement; film.muted = true; await film.play() })
+    await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).duration)).toBeCloseTo(duration, 0)
+    await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0)
+  }
+})

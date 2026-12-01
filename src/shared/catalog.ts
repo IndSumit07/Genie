@@ -1,8 +1,9 @@
 import type { FileKind, Preset } from './types'
 export const formats: Record<FileKind, string[]> = {
-  video: ['mp4', 'mkv', 'webm', 'mov', 'avi', 'gif', 'mp3', 'm4a', 'wav', 'aac', 'flac'],
-  audio: ['mp3', 'wav', 'm4a', 'aac', 'flac', 'ogg'], image: ['png', 'jpg', 'webp', 'avif', 'tiff', 'pdf'],
+  video: ['mp4', 'mkv', 'webm', 'mov', 'avi', 'gif', 'mp3', 'm4a', 'wav', 'aac', 'flac', 'ogg', 'opus'],
+  audio: ['mp3', 'wav', 'm4a', 'aac', 'flac', 'ogg', 'opus'], image: ['png', 'jpg', 'webp', 'avif', 'tiff', 'pdf'],
   pdf: ['png', 'jpg', 'txt', 'md', 'html', 'docx', 'pdf'], document: ['pdf', 'docx', 'md', 'html', 'txt'],
+  spreadsheet: ['xlsx', 'ods', 'csv', 'pdf'], presentation: ['pptx', 'odp', 'pdf'],
   archive: ['zip', '7z', 'tar'], other: ['zip', '7z', 'tar']
 }
 export function kindFor(extension: string): FileKind {
@@ -10,6 +11,8 @@ export function kindFor(extension: string): FileKind {
   if (['mp4', 'mkv', 'webm', 'mov', 'avi', 'm4v', 'wmv', 'mpeg', 'mpg', 'ts'].includes(ext)) return 'video'
   if (['mp3', 'm4a', 'wav', 'aac', 'flac', 'ogg', 'opus', 'aiff', 'wma'].includes(ext)) return 'audio'
   if (['png', 'jpg', 'jpeg', 'webp', 'avif', 'tif', 'tiff', 'gif', 'bmp', 'heic', 'svg'].includes(ext)) return 'image'
+  if (['xlsx', 'xls', 'ods', 'csv'].includes(ext)) return 'spreadsheet'
+  if (['pptx', 'ppt', 'odp'].includes(ext)) return 'presentation'
   if (ext === 'pdf') return 'pdf'
   if (['docx', 'doc', 'md', 'markdown', 'html', 'htm', 'txt', 'rtf', 'odt', 'epub', 'srt', 'vtt'].includes(ext)) return 'document'
   if (['zip', '7z', 'tar', 'gz', 'rar'].includes(ext)) return 'archive'

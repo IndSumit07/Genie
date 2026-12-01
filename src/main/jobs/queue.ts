@@ -45,8 +45,9 @@ export class JobQueue {
     if (new Set(inputs.map(f => f.id)).size !== inputs.length) throw new Error('Remove duplicate inputs.')
     if (r.action === 'convert' && inputs.some(f => !formats[f.kind].includes(r.format))) throw new Error('This output format is not supported for every selected file.')
     const kinds: Partial<Record<JobRequest['action'], string[]>> = {
-      trim: ['video', 'audio'], compress: ['video', 'image'], merge: ['video', 'audio'], crop: ['video', 'image'], rotate: ['video', 'image'], frame: ['video'], subtitles: ['video'], 'burn-subtitles': ['video'], normalize: ['audio', 'video'], watermark: ['image'], 'images-pdf': ['image'], 'pdf-images': ['pdf'], 'pdf-merge': ['pdf'], 'pdf-split': ['pdf'], 'pdf-compress': ['pdf'], extract: ['archive'], transcribe: ['audio', 'video'], upscale: ['image'], 'remove-background': ['image']
+      trim: ['video', 'audio'], compress: ['video', 'image'], merge: ['video', 'audio'], crop: ['video', 'image'], rotate: ['video', 'image'], frame: ['video'], subtitles: ['video'], 'burn-subtitles': ['video'], normalize: ['audio', 'video'], watermark: ['image'], 'images-pdf': ['image'], 'pdf-images': ['pdf'], 'ocr': ['pdf'], 'pdf-merge': ['pdf'], 'pdf-split': ['pdf'], 'pdf-compress': ['pdf'], extract: ['archive'], transcribe: ['audio', 'video'], upscale: ['image'], 'remove-background': ['image']
     }
+    if (r.action === 'ocr' && r.format !== 'txt') throw new Error('OCR exports a text file.')
     if (kinds[r.action] && inputs.some(f => !kinds[r.action]!.includes(f.kind))) throw new Error('This tool does not support all the selected file types.')
     if (['merge', 'pdf-merge'].includes(r.action) && inputs.length < 2) throw new Error('Select at least two files to merge.')
     if (r.action === 'merge' && (new Set(inputs.map(f => f.kind)).size !== 1 || !['mp4', 'mkv', 'mp3', 'wav', 'm4a', 'flac', 'ogg'].includes(r.format))) throw new Error('Merge files of one media type into MP4, MKV, or an audio format.')

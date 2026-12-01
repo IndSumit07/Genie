@@ -9,6 +9,13 @@ This file is updated after local build and integration checks. Tests distinguish
 
 ## Results
 
+### 0.2.0 offline conversion release
+
+- The packaged app read a two-page image-only PDF in page order using Windows OCR and produced an Opus audio stream from the video sample.
+- Tested the optional Calc and Impress adapters with LibreOffice 26.8.3 x64. A CSV workbook round-tripped through XLSX to CSV and exported to ODS and PDF. A slide deck round-tripped through PPTX to ODP and exported to PDF.
+- Chrome played both captioned films and found Office formats in the searchable directory. All nine website tests passed, including the mobile layout, sample PDF and download checksums.
+- The final portable executable converted Markdown to PDF. The Setup archive passed integrity testing. The local install/uninstall smoke test stopped at its existing-installation check.
+
 ### 0.1.1 theme and popup update
 
 - Production TypeScript/Vite build: passed.
@@ -36,7 +43,7 @@ Local verification date: 30 November 2026. Host: Windows build 26300, x64. Node.
 
 ## Explicitly not verified here
 
-- Optional Pandoc, LibreOffice, Whisper/model, Real-ESRGAN/model, and rembg/model versions. Their executable adapters and setup UI are implemented; packs are not bundled or downloaded by Genie.
+- Optional Pandoc, Whisper/model, Real-ESRGAN/model, and rembg/model versions. Their executable adapters and setup UI are implemented; packs are not bundled or downloaded by Genie.
 - Public update hosting, update installation, publisher signing, and public release distribution. No publisher account or signing identity was supplied.
 - Actual Explorer keyboard selection across all Windows layouts, desktop clipboard fidelity across all applications, interactive installer checkbox behavior, login startup after reboot, or real-world notifications on every Windows configuration.
 - Clean Windows 10/11 VMs, older low-memory hardware, HDR/10-bit color fidelity, multi-hour/multi-gigabyte media, network drives, OneDrive placeholders, sleep/resume, antivirus behavior, and multiple displays at different scaling factors.

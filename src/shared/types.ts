@@ -1,6 +1,6 @@
-export type FileKind = 'video' | 'audio' | 'image' | 'pdf' | 'document' | 'archive' | 'other'
+export type FileKind = 'video' | 'audio' | 'image' | 'pdf' | 'document' | 'spreadsheet' | 'presentation' | 'archive' | 'other'
 export type Page = 'convert' | 'tools' | 'queue' | 'history' | 'presets' | 'settings' | 'trim' | 'welcome'
-export type Action = 'convert' | 'compress' | 'trim' | 'merge' | 'crop' | 'rotate' | 'frame' | 'subtitles' | 'burn-subtitles' | 'normalize' | 'watermark' | 'images-pdf' | 'pdf-images' | 'pdf-merge' | 'pdf-split' | 'pdf-compress' | 'archive' | 'extract' | 'rename' | 'transcribe' | 'upscale' | 'remove-background' | 'plugin'
+export type Action = 'convert' | 'compress' | 'trim' | 'merge' | 'crop' | 'rotate' | 'frame' | 'subtitles' | 'burn-subtitles' | 'normalize' | 'watermark' | 'ocr' | 'images-pdf' | 'pdf-images' | 'pdf-merge' | 'pdf-split' | 'pdf-compress' | 'archive' | 'extract' | 'rename' | 'transcribe' | 'upscale' | 'remove-background' | 'plugin'
 export interface InputFile { id: string; name: string; path: string; size: number; kind: FileKind; extension: string; duration?: number; width?: number; height?: number; fps?: number; hasAudio?: boolean; codec?: string; mediaUrl?: string }
 export interface JobOptions {
   start?: number; end?: number; trimMode?: 'fast' | 'precise' | 'audio'; quality?: number;

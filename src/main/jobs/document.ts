@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import { BrowserWindow, session } from 'electron'
+import { app, BrowserWindow, session } from 'electron'
 import { PDFDocument } from 'pdf-lib'
 import { marked } from 'marked'
 import TurndownService from 'turndown'
@@ -41,6 +41,11 @@ const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, c => ({ '&
 export async function documentJob(request: JobRequest, files: InputFile[], output: string, settings: Settings, signal: AbortSignal): Promise<void> {
   signal.throwIfAborted()
   const action = request.action, format = request.format, first = files[0]
+  if (action === 'ocr') {
+    const script = path.join(app.isPackaged ? process.resourcesPath : app.getAppPath(), 'scripts', 'read-scan.ps1')
+    await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script, first.path, output], { signal, timeout: 30 * 60_000 })
+    return
+  }
   if (['pdf-merge', 'pdf-split', 'pdf-compress'].includes(action) || (first.kind === 'pdf' && format === 'pdf')) {
     const result = await PDFDocument.create()
     for (const file of files) {

@@ -15,7 +15,7 @@ export function Convert({ compact = false }: { compact?: boolean }) {
   const showPdfChoice = format === 'pdf' && files.length > 1 && files.every(file => file.kind === 'image')
   const combined = showPdfChoice && combineImages
   const missingAudio = files.some(file => file.hasAudio === false)
-  const canConvert = Boolean(format) && !(missingAudio && ['mp3','wav','aac','m4a','flac','ogg'].includes(format))
+  const canConvert = Boolean(format) && !(missingAudio && ['mp3','wav','aac','m4a','flac','ogg','opus'].includes(format))
   useEffect(() => { if (first) { const remembered = data!.settings.lastFormats[first.kind]; setFormat(remembered && available.includes(remembered) ? remembered : available[0] || 'zip'); setOptions({}) } }, [first?.id])
   useEffect(() => { setCompactJobs([]) }, [first?.id])
   const start = async (preset?: Preset): Promise<void> => {
@@ -41,6 +41,7 @@ export function Convert({ compact = false }: { compact?: boolean }) {
         <button className="text-button add-more" onClick={() => attempt(() => window.api.pickFiles())}><Plus size={14}/>Add more files</button>
         <div className="format-section"><div className="section-label">TRANSFORM INTO <span>Suggested for your {first.kind === 'other' ? 'files' : first.kind}</span></div><div className="format-chips">{available.map((f, i) => <motion.button key={f} aria-pressed={f === format} className={`format-chip ${f === format ? 'selected' : ''}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .025 }} whileTap={{ scale: .94 }} onClick={() => setFormat(f)}>{f === format && <Check size={13}/>} {f.toUpperCase()}</motion.button>)}</div></div>
         {showPdfChoice && <PdfOutputChoice files={files} combined={combineImages} onChange={setCombineImages}/>}
+        {['spreadsheet', 'presentation'].includes(first.kind) && <p className="inline-note">Uses the local LibreOffice engine in Settings.{format === 'csv' && ' CSV exports the first worksheet as values.'}</p>}
         {!available.length && <p role="status" className="inline-note">These files have no shared output format. Remove a file or convert each type separately.</p>}
         {missingAudio && <div className="inline-note">The selection includes a file without an audio track. Audio extraction is unavailable.</div>}
         <div className="convert-controls"><button className={`text-button ${advanced ? 'purple' : 'muted'}`} onClick={() => setAdvanced(!advanced)}><SlidersHorizontal size={15}/>Fine-tune<ChevronDown size={13}/></button>{['video', 'audio'].includes(first.kind) && files.length === 1 && <button className="text-button muted" onClick={() => navigate('trim')}><Scissors size={15}/>Trim first</button>}<span className="output-caption"><FolderOpen size={13}/>{data!.settings.outputRule === 'subfolder' ? 'Converted folder' : data!.settings.outputRule === 'alongside' ? 'Next to original' : 'Custom folder'}</span></div>

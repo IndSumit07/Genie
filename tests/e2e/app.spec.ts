@@ -66,6 +66,8 @@ test('multi-image PDF choice writes one ordered document or individual PDFs', as
 test('sample, audio extraction, trim preview, exact trim and target-size compression', async () => {
   const files = await page.evaluate(() => window.api.sample()), file = files[0]
   await convert({ fileIds: [file.id], action: 'convert', format: 'mp3', options: {} })
+  const opus = await convert({ fileIds: [file.id], action: 'convert', format: 'opus', options: {} })
+  expect((await readFile(opus.output!)).includes(Buffer.from('OpusHead'))).toBe(true)
   const preview = await page.evaluate(id => window.api.preview(id), file.id); expect(preview.thumbnails.length).toBeGreaterThan(0); expect(preview.duration).toBeGreaterThan(3)
   const invalid = await page.evaluate(async id => { try { await window.api.startJob({ fileIds: [id], action: 'trim', format: 'mp4', options: { start: 3, end: 2, trimMode: 'precise' } }); return 'queued' } catch { return 'rejected' } }, file.id)
   expect(invalid).toBe('rejected')
@@ -182,4 +184,52 @@ test('mixed selection picks a shared format and Escape cancels history clearing'
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Clear history' })).toBeFocused()
   expect(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getFocusedWindow()?.isVisible())).toBe(true)
+})
+
+test('scanned PDF pages are recognized in order by Windows OCR', async () => {
+  test.skip(process.platform !== 'win32', 'Windows OCR is required')
+  const pdf = await PDFDocument.create()
+  for (const phrase of ['GENIE OFFLINE TEST', 'SECOND PAGE TOTAL']) {
+    const png = await sharp(Buffer.from(`<svg width="720" height="200"><rect width="100%" height="100%" fill="white"/><text x="30" y="100" font-family="Arial" font-size="46" fill="black">${phrase}</text></svg>`)).png().toBuffer()
+    const image = await pdf.embedPng(png)
+    pdf.addPage([720, 200]).drawImage(image, { x: 0, y: 0, width: 720, height: 200 })
+  }
+  const input = path.join(directory, 'scanned receipt.pdf')
+  await writeFile(input, await pdf.save())
+  const [file] = await pick([input])
+  const result = await convert({ fileIds: [file.id], action: 'ocr', format: 'txt', options: {} })
+  expect(await readFile(result.output!, 'utf8')).toMatch(/GENIE OFFLINE TEST[\s\S]*SECOND PAGE TOTAL/i)
+})
+
+test('LibreOffice exports real spreadsheets and slide decks', async () => {
+  const engine = process.env.GENIE_TEST_SOFFICE
+  test.skip(!engine, 'Set GENIE_TEST_SOFFICE to test the optional local engine')
+  test.setTimeout(300000)
+  await page.evaluate(async engine => {
+    const { settings } = await window.api.state()
+    await window.api.saveSettings({ ...settings, tools: { ...settings.tools, libreoffice: engine } })
+  }, engine!)
+  const csv = path.join(directory, 'sales figures.csv')
+  await writeFile(csv, 'Name,Amount\nGenie,42\n')
+  const [sheet] = await pick([csv])
+  expect(sheet.kind).toBe('spreadsheet')
+  const exportFile = async (file: InputFile, format: string) => {
+    const result = await convert({ fileIds: [file.id], action: 'convert', format, options: {} })
+    const bytes = await readFile(result.output!)
+    if (format === 'pdf') expect((await PDFDocument.load(bytes)).getPageCount()).toBeGreaterThan(0)
+    else if (format === 'csv') expect(bytes.toString('utf8')).toMatch(/^"?Genie"?,"?42"?\r?$/m)
+    else expect(bytes.subarray(0, 2).toString()).toBe('PK')
+    return result.output!
+  }
+  const xlsx = await exportFile(sheet, 'xlsx')
+  const [workbook] = await pick([xlsx])
+  for (const format of ['ods','csv','pdf']) await exportFile(workbook, format)
+  const template = path.resolve('tests/fixtures/genie-slide.odp')
+  const input = path.join(directory, 'slide deck.odp')
+  await writeFile(input, await readFile(template))
+  const [slide] = await pick([input])
+  expect(slide.kind).toBe('presentation')
+  const pptx = await exportFile(slide, 'pptx')
+  const [deck] = await pick([pptx])
+  for (const format of ['odp','pdf']) await exportFile(deck, format)
 })

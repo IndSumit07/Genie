@@ -6,6 +6,7 @@ import { resolveFiles } from '../files'
 import { binary, encode, run, type RunOptions } from './process'
 import { audioCodec, ffmpegArgs, isAudioFormat, targetBitrate } from './recipes'
 import { imageJob } from './image'
+import { officeJob } from './office'
 import { documentJob } from './document'
 export function isDirectoryOutput(request: JobRequest, files: InputFile[]): boolean { return request.action === 'extract' || request.action === 'rename' || (files[0].kind === 'pdf' && ['png', 'jpg'].includes(request.format)) }
 export function validateArchiveListing(listing: string): void {
@@ -60,6 +61,7 @@ export async function execute(request: JobRequest, files: InputFile[], output: s
     await run(settings.tools.rembg, ['i', first.path, output], options); return
   }
   if (first.kind === 'image' || action === 'images-pdf') { await imageJob(request, files, output, options); return }
+  if (first.kind === 'spreadsheet' || first.kind === 'presentation') { await officeJob(first, request.format, output, settings, signal); return }
   if (first.kind === 'pdf' || first.kind === 'document') { await documentJob(request, files, output, settings, signal); return }
   if (action === 'merge') {
     const args = files.flatMap(f => ['-i', f.path])

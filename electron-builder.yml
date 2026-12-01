@@ -20,6 +20,8 @@ asarUnpack:
 extraResources:
   - from: resources/bin
     to: bin
+  - from: scripts/read-scan.ps1
+    to: scripts/read-scan.ps1
   - from: scripts/get-selection.ps1
     to: scripts/get-selection.ps1
   - from: resources/icons

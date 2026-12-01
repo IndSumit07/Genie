@@ -47,6 +47,9 @@ In Trim, use **Space** to play, **I/O** to set boundaries, **Left/Right** to ste
 - Audio: MP3, WAV, M4A, AAC, FLAC, OGG; trim/merge; bitrate; loudness normalization; speed; title/artist/album and cover art.
 - Images: PNG, JPEG, WebP, AVIF, TIFF; resize/quality; metadata stripping; crop/rotate; text watermark; images to PDF.
 - PDF: merge; extract selected pages; object-stream optimization; pages to PNG/JPG; text extraction to TXT/Markdown/HTML. Scanned PDFs need OCR, which is not bundled. Optimization does not guarantee a smaller PDF.
+- Scanned PDFs: choose **Magic tools → Read scanned pages** to recognize text with the installed Windows OCR language. Pages are processed in order.
+- Spreadsheets: open XLS, XLSX, ODS or CSV and export XLSX, ODS, CSV or PDF using LibreOffice. CSV keeps values from the first worksheet.
+- Presentations: open PPT, PPTX or ODP and export PPTX, ODP or PDF with LibreOffice.
 - Documents: built-in Markdown/HTML/TXT conversion and PDF rendering. DOCX/EPUB and advanced formats use optional Pandoc. Office-to-PDF can use optional LibreOffice. PDF-to-DOCX is text extraction plus Pandoc; it does not reconstruct page layout.
 - Files: ZIP/7Z/TAR creation; safe extraction with path/link screening; batch rename into new copies.
 - System: tray, global/preset hotkeys, sandboxed IPC, batch queue, durable SQLite history, presets, watch folders, onboarding, diagnostics, optional updates, per-user installer, portable mode, local CLI, and trusted executable plugins.
@@ -59,7 +62,7 @@ Genie does not silently download or install AI models or Office suites. Install 
 | Engine | Files expected | Used for |
 | --- | --- | --- |
 | Pandoc | `pandoc.exe` | DOCX, EPUB, Markdown, HTML and text conversions |
-| LibreOffice | `program/soffice.exe` | Office to PDF when Pandoc is not selected |
+| LibreOffice | `program/soffice.exe` | Spreadsheet and presentation conversion, plus Office document PDF export |
 | Whisper.cpp | `whisper-cli.exe` and a GGML model `.bin` | SRT subtitles and TXT transcription |
 | Real-ESRGAN NCNN Vulkan | `realesrgan-ncnn-vulkan.exe` with adjacent `models/` | 2×/4× image upscaling |
 | rembg | `rembg.exe`, runtime, and pre-cached ONNX model | Transparent PNG background removal |

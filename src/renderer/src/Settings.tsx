@@ -16,7 +16,7 @@ export function SettingsPage() {
   const runChecks = async (): Promise<void> => { setTesting(true); const results = await attempt(() => window.api.diagnostics()); if (results) setChecks(results); setTesting(false) }
   const engines: { key: keyof Settings['tools']; title: string; description: string }[] = [
     { key: 'pandoc', title: 'Pandoc', description: 'DOCX, Markdown, HTML, EPUB and more. Select pandoc.exe.' },
-    { key: 'libreoffice', title: 'LibreOffice', description: 'Office documents to PDF. Select soffice.exe from an installed local pack.' },
+    { key: 'libreoffice', title: 'LibreOffice', description: 'Spreadsheet, presentation and Office PDF exports. Select soffice.exe from an installed local pack.' },
     { key: 'whisper', title: 'Whisper.cpp', description: 'Offline transcription and subtitles. Select whisper-cli.exe.' },
     { key: 'whisperModel', title: 'Whisper model', description: 'A local GGML Whisper model, such as ggml-base.bin.' },
     { key: 'realesrgan', title: 'Real-ESRGAN', description: 'AI image upscaling. Keep its models directory next to the executable.' },

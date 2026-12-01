@@ -1,6 +1,6 @@
 {
   "name": "genie-converter",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "A little magic for your files. Offline Windows conversion studio.",
   "main": "out/main/index.mjs",
   "author": "Genie",

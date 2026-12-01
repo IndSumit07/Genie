@@ -1,11 +1,12 @@
 import type { InputFile, JobRequest } from '../../shared/types'
-const audioFormats = ['mp3', 'wav', 'aac', 'm4a', 'flac', 'ogg']
+const audioFormats = ['mp3', 'wav', 'aac', 'm4a', 'flac', 'ogg', 'opus']
 export const isAudioFormat = (format: string): boolean => audioFormats.includes(format)
 export function audioCodec(format: string, bitrate = 192): string[] {
   switch (format) {
     case 'mp3': return ['-c:a', 'libmp3lame', '-b:a', `${bitrate}k`]
     case 'wav': return ['-c:a', 'pcm_s16le']
     case 'flac': return ['-c:a', 'flac']
+    case 'opus': return ['-c:a', 'libopus', '-b:a', `${bitrate}k`]
     case 'ogg': return ['-c:a', 'libvorbis', '-q:a', '5']
     default: return ['-c:a', 'aac', '-b:a', `${bitrate}k`]
   }

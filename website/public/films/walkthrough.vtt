@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Select your files in Windows Explorer. Press Ctrl + Alt + C.
+
+00:00:06.000 --> 00:00:12.000
+The shortcut opens the conversion picker for your selection.
+
+00:00:12.000 --> 00:00:18.000
+Choose one combined PDF to keep the images in selection order.
+
+00:00:18.000 --> 00:00:24.000
+Open the desktop studio to adjust formats, presets and output settings.
+
+00:00:24.000 --> 00:00:31.000
+Trim, merge and compress video. Crop, rotate, or export a frame.
+
+00:00:31.000 --> 00:00:38.000
+Extract a soundtrack, normalize volume, adjust speed or add cover art.
+
+00:00:38.000 --> 00:00:45.000
+Batch convert, resize or watermark images, or turn them into PDFs.
+
+00:00:45.000 --> 00:00:52.000
+Recognize scanned pages with Windows OCR, split PDFs or export page images.
+
+00:00:52.000 --> 00:00:59.000
+Convert notes and HTML into a PDF. Advanced document exports use Pandoc.
+
+00:00:59.000 --> 00:01:06.000
+Use LibreOffice to convert workbooks to XLSX, ODS, CSV or PDF.
+
+00:01:06.000 --> 00:01:13.000
+Convert slide decks to PPTX, ODP or PDF using local LibreOffice.
+
+00:01:13.000 --> 00:01:20.000
+Create ZIP, 7Z or TAR archives, extract files or batch rename copies.
+
+00:01:20.000 --> 00:01:27.000
+Use optional local models for transcription, background removal or upscaling.
+
+00:01:27.000 --> 00:01:34.000
+Save a preset, run a batch and find finished files in History.
+
+00:01:34.000 --> 00:01:39.000
+Download the free Windows x64 beta at genie-psi-rust.vercel.app.
